@@ -9,7 +9,8 @@ from launch import LaunchDescription
 from launch.actions import IncludeLaunchDescription, RegisterEventHandler
 from launch.event_handlers import OnProcessExit
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import Command
+from launch.substitutions import Command, LaunchConfiguration
+from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.actions import Node
 
 
@@ -19,7 +20,7 @@ def generate_launch_description():
     ros_gz_sim_share = get_package_share_directory("ros_gz_sim") # get the path to the ros_gz_sim package share directory
 
     robot_description = {
-        "robot_description": Command(["xacro ", xacro_path]) # Execute the xacro command to generate the URDF from the xacro file
+    "robot_description": ParameterValue(Command(["xacro ", xacro_path]), value_type=str)
     }
 
     # Start Gazebo Harmonic with an empty world
